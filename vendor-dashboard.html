@@ -1,0 +1,97 @@
+<!DOCTYPE html> <!-- tells the browser this file is an HTML5 page -->
+<html lang="en"> <!-- root element of the page; lang="en" says the page is in English -->
+<head> <!-- head holds information ABOUT the page (not shown on the page) -->
+  <meta charset="UTF-8"> <!-- lets the page show all characters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page fit phone screens -->
+  <title>Caterer Dashboard | BrightPlate</title> <!-- text shown on the browser tab -->
+  <link rel="icon" href="images/favicon/favicon.ico" sizes="any"> <!-- main icon shown on the browser tab -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png"> <!-- 32px icon for sharper tabs -->
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png"> <!-- 16px icon for small tabs -->
+  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png"> <!-- icon used when saved to an iPhone or iPad home screen -->
+  <link rel="manifest" href="images/favicon/site.webmanifest"> <!-- app name and icons for Android phones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- speeds up loading of the Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet"> <!-- loads the Poppins and Inter fonts (needs internet) -->
+  <link rel="stylesheet" href="css/style.css"> <!-- connects our CSS file to this page -->
+</head> <!-- end of head -->
+<body data-access="caterer"> <!-- body holds everything shown on the page; data-access tells auth.js who may open it (public, customer or caterer) -->
+  <header class="site-header"> <!-- header = the top bar (caterer version) -->
+    <nav class="navbar container"> <!-- nav = the navigation menu -->
+      <a href="index.html" class="logo"> <!-- clicking the logo goes back to the Home page -->
+        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" height="40"> <!-- final white logo (icon + name) for the dark header -->
+      </a> <!-- end of logo link -->
+      <div class="nav-buttons"> <!-- group on the right of the header -->
+        <span class="vendor-user" id="vendor-name">Caterer</span> <!-- shows which caterer is logged in -->
+        <a href="login.html" class="btn btn-primary btn-small" data-logout>Log out</a> <!-- log out button (auth.js ends the session) -->
+      </div> <!-- end of button group -->
+    </nav> <!-- end of navigation -->
+  </header> <!-- end of header -->
+
+  <div class="vendor-layout container"> <!-- two columns: sidebar on the left, page content on the right -->
+    <aside class="sidebar"> <!-- aside = side content; the caterer menu -->
+      <nav> <!-- navigation inside the sidebar -->
+        <a href="vendor-dashboard.html" class="active">Dashboard</a> <!-- link to the caterer dashboard -->
+        <a href="vendor-boxes.html">My Bento Boxes</a> <!-- link to the list of Bento Boxes -->
+        <a href="vendor-orders.html">Orders</a> <!-- link to the orders page -->
+        <a href="vendor-profile.html">Business Profile</a> <!-- link to the business profile -->
+        <a href="index.html">&larr; Back to website</a> <!-- link back to the public Home page -->
+      </nav> <!-- end of sidebar navigation -->
+    </aside> <!-- end of sidebar -->
+    <main class="vendor-main"> <!-- main content of the caterer pages -->
+
+      <div class="page-title-row"> <!-- row with the title on the left and a button on the right -->
+        <div> <!-- wrapper for the title and the small text -->
+          <h1 id="welcome-title">Welcome back</h1> <!-- page heading -->
+          <p class="section-sub">Here is what is happening with your orders and Bento Boxes.</p> <!-- small text under the heading -->
+        </div> <!-- end of title wrapper -->
+      <a href="vendor-box-form.html" class="btn btn-primary">+ Add Bento Box</a> <!-- goes to the add form -->
+      </div> <!-- end of title row -->
+      <section class="stat-grid"> <!-- four number cards in a row -->
+        <article class="card stat-card"> <!-- one number card -->
+          <p class="note">New orders</p> <!-- what the number is -->
+          <p class="stat-number" id="stat-new">0</p> <!-- the number (orders.js fills it in) -->
+          <p class="note">Waiting for you to confirm</p> <!-- extra information -->
+        </article> <!-- end of number card -->
+        <article class="card stat-card"> <!-- one number card -->
+          <p class="note">Sales this month</p> <!-- what the number is -->
+          <p class="stat-number" id="stat-sales">$0.00</p> <!-- the number (orders.js fills it in) -->
+          <p class="note">Before the platform fee</p> <!-- extra information -->
+        </article> <!-- end of number card -->
+        <article class="card stat-card"> <!-- one number card -->
+          <p class="note">Your payout</p> <!-- what the number is -->
+          <p class="stat-number" id="stat-payout">$0.00</p> <!-- the number (orders.js fills it in) -->
+          <p class="note">After the 8% platform fee</p> <!-- extra information -->
+        </article> <!-- end of number card -->
+        <article class="card stat-card"> <!-- one number card -->
+          <p class="note">Active Bento Boxes</p> <!-- what the number is -->
+          <p class="stat-number" id="stat-boxes">0</p> <!-- the number (orders.js fills it in) -->
+          <p class="note">Visible to customers</p> <!-- extra information -->
+        </article> <!-- end of number card -->
+      </section> <!-- end of number cards -->
+      <div class="two-column"> <!-- two columns: recent orders and quick actions -->
+        <section> <!-- left column -->
+          <h2>Recent orders</h2> <!-- section heading -->
+          <div id="recent-orders"></div> <!-- empty box: orders.js puts the latest orders here -->
+          <p><a href="vendor-orders.html">View all orders &rarr;</a></p> <!-- link to the orders page -->
+        </section> <!-- end of left column -->
+        <section class="card"> <!-- right column: quick actions -->
+          <h2>Quick actions</h2> <!-- card heading -->
+          <ul class="quick-links"> <!-- list of shortcuts -->
+            <li><a href="vendor-orders.html">Confirm new orders</a></li> <!-- shortcut 1 -->
+            <li><a href="vendor-box-form.html">Add a new Bento Box</a></li> <!-- shortcut 2 -->
+            <li><a href="vendor-profile.html">Update business profile</a></li> <!-- shortcut 3 -->
+          </ul> <!-- end of shortcuts -->
+          <p class="notice">Tip: confirm new orders within 1 working day.</p> <!-- yellow tip box -->
+        </section> <!-- end of right column -->
+      </div> <!-- end of two columns -->
+    </main> <!-- end of main content -->
+  </div> <!-- end of two-column layout -->
+
+  <script src="js/users.js"></script> <!-- loads the fake user list -->
+  <script src="js/boxes.js"></script> <!-- loads the 30 sample Bento Boxes and 6 caterers -->
+  <script src="js/store.js"></script> <!-- adds the changes caterers have saved on top of that data -->
+  <script src="js/cart.js"></script> <!-- loads the fake cart and checkout code -->
+  <script src="js/orders.js"></script> <!-- loads the fake orders code -->
+  <script src="js/helpers.js"></script> <!-- loads the shared helper functions -->
+  <script src="js/auth.js"></script> <!-- loads the fake login code (keep this one last) -->
+</body> <!-- end of body -->
+</html> <!-- end of the HTML page -->

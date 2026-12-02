@@ -1007,3 +1007,51 @@ ul { /* all lists */
 .order-card .form-actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; } /* order action buttons in a row */
 .order-card details { margin-top: 8px; } /* space above the open/close section */
 .order-card summary { cursor: pointer; font-weight: 600; color: var(--slate); } /* clickable summary line */
+
+/* ===== 17. Complete pages: Home, Browse, Detail, Compare, Account ===== */
+.stat-strip { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; background-color: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 28px; margin-bottom: 20px; } /* white strip of three numbers under the hero */
+.stat-strip p { color: var(--grey); } /* label text is grey */
+.stat-strip strong { font-family: "Poppins", Arial, sans-serif; font-size: 1.5rem; color: var(--midnight); margin-right: 6px; } /* the big number */
+.cuisines, .caterers { margin-top: 56px; } /* space above these two sections */
+.chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; } /* chips wrap onto new lines */
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--line); background-color: var(--white); border-radius: 999px; font-weight: 500; color: var(--midnight); } /* one cuisine chip */
+.chip span { background-color: var(--cream-dark); border-radius: 999px; padding: 1px 9px; font-size: 0.8rem; color: var(--grey); } /* box count inside a chip */
+.chip:hover { border-color: var(--sage); color: var(--sage); } /* chip turns green on hover */
+.caterer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; } /* three tiles per row */
+.caterer-tile { display: flex; align-items: center; gap: 14px; background-color: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; color: var(--charcoal); } /* one caterer tile */
+.caterer-tile .tag { margin-left: auto; } /* halal tag sits on the right */
+.caterer-tile:hover { border-color: var(--sage); } /* green border on hover */
+.box-image a { display: block; } /* the picture link fills the picture frame */
+.compare-bar-buttons { display: flex; align-items: center; gap: 16px; } /* Clear link and Compare now button */
+.compare-bar .link-button { color: #B8C0D2; } /* Clear link is soft white on the dark bar */
+.no-results { text-align: center; background-color: var(--white); border: 1px dashed var(--line); border-radius: var(--radius); padding: 40px 20px; } /* friendly empty message */
+.no-results p { margin: 8px 0 18px; color: var(--grey); } /* space around the suggestion */
+.load-more-row { text-align: center; margin: 28px 0 48px; } /* centred Show more button */
+.detail-gallery .note { margin-top: 10px; text-align: center; } /* "Illustration" reminder under the picture */
+.order-buttons { flex-wrap: wrap; } /* buttons wrap on narrow screens */
+.related { margin: 56px 0; } /* space around the You may also like section */
+.caterer-card .note { margin-top: 6px; } /* space above the caterer description */
+.best-badge { background-color: #E4EFE9; color: var(--sage); border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; font-weight: 600; margin-left: 6px; } /* green "Best" badge */
+.compare-empty { background-color: var(--white); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; margin-bottom: 40px; } /* message when nothing is selected */
+.compare-empty p { margin: 8px 0 22px; color: var(--grey); } /* space around the instructions */
+.compare-card h3 a { color: var(--midnight); } /* box name link keeps the dark colour */
+.form-success { color: var(--sage); font-weight: 600; margin-top: 12px; } /* green "saved" message */
+#saved-list .list-row img, .cart-item img { width: 84px; height: 63px; object-fit: cover; border-radius: 10px; background-color: var(--cream-dark); } /* small box pictures in lists */
+.cart-item .row-title { font-weight: 600; color: var(--midnight); } /* cart item name */
+@media (max-width: 900px) { /* small screens */
+  .caterer-grid { grid-template-columns: 1fr; } /* one tile per row */
+  .stat-strip { padding: 16px 20px; } /* less padding */
+} /* end of small-screen rules */
+.related .section-title { margin-bottom: 22px; } /* space between the heading and the cards */
+.browse-tools input[type="search"] { min-width: 300px; } /* wider search box so the whole hint shows */
+.order-card .form-actions { display: inline-flex; margin-right: 10px; } /* Cancel and Order again sit side by side */
+@media (max-width: 900px) { /* small screens */
+  .browse-tools { flex-direction: column; width: 100%; } /* search box and sort menu stack and use the full width */
+  .browse-tools input[type="search"] { min-width: 0; width: 100%; } /* the search box may shrink to the screen */
+} /* end of small-screen rules */
+.thumb { cursor: pointer; } /* thumbnails show a hand cursor */
+.thumbs { flex-wrap: wrap; } /* thumbnails wrap on narrow screens */
+.main-image { background-color: var(--cream-dark); } /* soft colour behind the big picture */
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; } /* an uploaded logo fills the round shape */
+.form-message.form-ok { color: var(--sage); } /* a success message is green instead of red */
