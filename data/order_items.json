@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "order_id": 1,
+    "product_id": 107,
+    "product_name": "Quinoa & Roasted Veg Salad Box",
+    "quantity": 24,
+    "unit_price": 12.5
+  },
+  {
+    "id": 2,
+    "order_id": 2,
+    "product_id": 101,
+    "product_name": "Grilled Fish & Brown Rice Box",
+    "quantity": 30,
+    "unit_price": 13.5
+  },
+  {
+    "id": 3,
+    "order_id": 2,
+    "product_id": 108,
+    "product_name": "Lean Chicken & Quinoa Box",
+    "quantity": 20,
+    "unit_price": 14.0
+  },
+  {
+    "id": 4,
+    "order_id": 3,
+    "product_id": 102,
+    "product_name": "Chicken Rice Lunch Box (Lite)",
+    "quantity": 35,
+    "unit_price": 11.0
+  },
+  {
+    "id": 5,
+    "order_id": 4,
+    "product_id": 103,
+    "product_name": "Vegetarian Briyani Box",
+    "quantity": 50,
+    "unit_price": 12.0
+  }
+]

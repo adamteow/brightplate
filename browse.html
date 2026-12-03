@@ -13,41 +13,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet"> <!-- loads the Poppins and Inter fonts (needs internet) -->
   <link rel="stylesheet" href="css/style.css"> <!-- connects our CSS file to this page -->
 </head> <!-- end of head -->
-<body> <!-- body holds everything that is shown on the page -->
-
-  <header class="site-header"> <!-- header = the top bar of the website (same as the Home page) -->
+<body data-access="public"> <!-- body holds everything shown on the page; data-access tells auth.js who may open it (public, customer or caterer) -->
+  <header class="site-header"> <!-- header = the top bar of the website -->
     <nav class="navbar container"> <!-- nav = the navigation menu; container keeps the content centred -->
       <a href="index.html" class="logo"> <!-- clicking the logo goes back to the Home page -->
-        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" height="40"> <!-- final white logo (icon + name) so it shows on the dark header -->
+        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" height="40"> <!-- final white logo (icon + name) for the dark header -->
       </a> <!-- end of logo link -->
       <ul class="nav-links"> <!-- unordered list holding the menu links -->
         <li><a href="index.html">Home</a></li> <!-- link to the Home page -->
-        <li><a href="browse.html" class="active">Browse Bento Boxes</a></li> <!-- "active" highlights the current page -->
+        <li><a href="browse.html" class="active">Browse Bento Boxes</a></li> <!-- link to the Browse page -->
         <li><a href="index.html#how-it-works">How It Works</a></li> <!-- jumps to the How It Works section on the Home page -->
-        <li><a href="#">Compare</a></li> <!-- Compare page (not built yet, so # for now) -->
+        <li><a href="compare.html">Compare</a></li> <!-- link to the Compare page -->
       </ul> <!-- end of menu list -->
       <div class="nav-buttons"> <!-- group for the Log in and Register buttons -->
-        <a href="#" class="btn btn-text">Log in</a> <!-- Log in button (page not built yet) -->
-        <a href="#" class="btn btn-primary btn-small">Register</a> <!-- Register button (page not built yet) -->
+        <a href="login.html" class="btn btn-text">Log in</a> <!-- link to the Login page -->
+        <a href="login.html" class="btn btn-primary btn-small">Register</a> <!-- link to the Register form on the same page -->
       </div> <!-- end of button group -->
     </nav> <!-- end of navigation -->
   </header> <!-- end of header -->
 
   <main class="container"> <!-- main content; container keeps it centred -->
-
     <p class="breadcrumb"><a href="index.html">Home</a> / Browse Bento Boxes</p> <!-- breadcrumb shows where the visitor is -->
 
     <div class="browse-top"> <!-- row with the page title on the left and the tools on the right -->
       <div> <!-- wrapper for the title and the small text -->
         <h1>Browse Bento Boxes</h1> <!-- page heading -->
-        <p class="section-sub">Showing 6 of 24 Bento Boxes.</p> <!-- shows how many results are displayed -->
+        <p class="section-sub" id="results-count">Loading Bento Boxes...</p> <!-- shows how many results are displayed (browse.js fills it in) -->
       </div> <!-- end of title wrapper -->
       <div class="browse-tools"> <!-- search box and sort menu -->
-        <input type="search" placeholder="Search by name" aria-label="Search by name"> <!-- search box; aria-label helps screen readers -->
-        <select aria-label="Sort by"> <!-- drop-down menu for sorting -->
-          <option>Sort: Calories (low-high)</option> <!-- sort choice 1 -->
-          <option>Sort: Price (low-high)</option> <!-- sort choice 2 -->
-          <option>Sort: Name (A-Z)</option> <!-- sort choice 3 -->
+        <input type="search" id="search-box" placeholder="Search by name, caterer or ingredient" aria-label="Search by name, caterer or ingredient"> <!-- search box; aria-label helps screen readers -->
+        <select id="sort-select" aria-label="Sort by"> <!-- drop-down menu for sorting -->
+          <option value="kcal-asc">Sort: Calories (low-high)</option> <!-- sort choice 1 -->
+          <option value="kcal-desc">Sort: Calories (high-low)</option> <!-- sort choice 2 -->
+          <option value="price-asc">Sort: Price (low-high)</option> <!-- sort choice 3 -->
+          <option value="price-desc">Sort: Price (high-low)</option> <!-- sort choice 4 -->
+          <option value="protein-desc">Sort: Protein (high-low)</option> <!-- sort choice 5 -->
+          <option value="name-asc">Sort: Name (A-Z)</option> <!-- sort choice 6 -->
         </select> <!-- end of drop-down -->
       </div> <!-- end of tools -->
     </div> <!-- end of top row -->
@@ -55,270 +56,102 @@
     <div class="browse-layout"> <!-- two columns: filters on the left, results on the right -->
 
       <aside class="filters"> <!-- aside = side content; this is the filter panel -->
-        <form action="browse.html" method="get"> <!-- one form holds all the filters -->
+        <form id="filter-form" action="browse.html" method="get"> <!-- one form holds all the filters (browse.js filters live, so there is no Apply button) -->
           <div class="filters-header"> <!-- row with the title and the Clear all link -->
             <h2>Filters</h2> <!-- filter panel heading -->
-            <button type="reset" class="link-button">Clear all</button> <!-- reset button clears every filter -->
+            <button type="button" class="link-button" id="clear-filters">Clear all</button> <!-- clears every filter -->
           </div> <!-- end of filter header -->
 
           <fieldset class="filter-group"> <!-- fieldset groups related form controls -->
             <legend>Calories per box</legend> <!-- title of the group -->
             <div class="range-row"> <!-- row with two number boxes -->
-              <input type="number" name="kcal-min" value="300" min="0" aria-label="Minimum calories"> <!-- lowest calories -->
+              <input type="number" id="kcal-min" name="kcal-min" min="0" placeholder="Min" aria-label="Minimum calories"> <!-- lowest calories (empty = no limit) -->
               <span>to</span> <!-- word between the boxes -->
-              <input type="number" name="kcal-max" value="700" min="0" aria-label="Maximum calories"> <!-- highest calories -->
+              <input type="number" id="kcal-max" name="kcal-max" min="0" placeholder="Max" aria-label="Maximum calories"> <!-- highest calories (empty = no limit) -->
             </div> <!-- end of row -->
           </fieldset> <!-- end of calories group -->
 
           <fieldset class="filter-group"> <!-- price group -->
             <legend>Price per box ($)</legend> <!-- title of the group -->
             <div class="range-row"> <!-- row with two number boxes -->
-              <input type="number" name="price-min" value="8" min="0" aria-label="Minimum price"> <!-- lowest price -->
+              <input type="number" id="price-min" name="price-min" min="0" step="0.5" placeholder="Min" aria-label="Minimum price"> <!-- lowest price (empty = no limit) -->
               <span>to</span> <!-- word between the boxes -->
-              <input type="number" name="price-max" value="18" min="0" aria-label="Maximum price"> <!-- highest price -->
+              <input type="number" id="price-max" name="price-max" min="0" step="0.5" placeholder="Max" aria-label="Maximum price"> <!-- highest price (empty = no limit) -->
             </div> <!-- end of row -->
           </fieldset> <!-- end of price group -->
 
           <fieldset class="filter-group"> <!-- dietary group -->
             <legend>Dietary</legend> <!-- title of the group -->
-            <label><input type="checkbox" name="diet" value="halal" checked> Halal-certified</label> <!-- ticked by default -->
+            <label><input type="checkbox" name="diet" value="halal"> Halal-certified</label> <!-- checkbox -->
             <label><input type="checkbox" name="diet" value="vegetarian"> Vegetarian</label> <!-- checkbox -->
             <label><input type="checkbox" name="diet" value="vegan"> Vegan</label> <!-- checkbox -->
             <label><input type="checkbox" name="diet" value="low-carb"> Low-carb</label> <!-- checkbox -->
             <label><input type="checkbox" name="diet" value="low-gi"> Low-GI</label> <!-- checkbox -->
             <label><input type="checkbox" name="diet" value="high-protein"> High-Protein</label> <!-- checkbox -->
+            <label><input type="checkbox" name="diet" value="low-sodium"> Low-sodium (650 mg or less)</label> <!-- checkbox -->
           </fieldset> <!-- end of dietary group -->
 
           <fieldset class="filter-group"> <!-- allergen group -->
             <legend>Allergens</legend> <!-- title of the group -->
             <p class="filter-note">Hide boxes that contain:</p> <!-- small explanation -->
-            <label><input type="checkbox" name="allergen" value="nuts"> Nuts / Peanuts / Tree nuts</label> <!-- checkbox -->
-            <label><input type="checkbox" name="allergen" value="shellfish" checked> Shellfish / Crustaceans</label> <!-- ticked by default -->
-            <label><input type="checkbox" name="allergen" value="fish"> Fish</label> <!-- checkbox -->
-            <label><input type="checkbox" name="allergen" value="dairy"> Dairy / Milk</label> <!-- checkbox -->
-            <label><input type="checkbox" name="allergen" value="eggs"> Eggs</label> <!-- checkbox -->
-            <label><input type="checkbox" name="allergen" value="soy"> Soy</label> <!-- checkbox -->
-            <label><input type="checkbox" name="allergen" value="gluten"> Gluten / Wheat</label> <!-- checkbox -->
+            <div id="allergen-filters"></div> <!-- empty box: browse.js puts one checkbox per allergen here -->
           </fieldset> <!-- end of allergen group -->
 
           <fieldset class="filter-group"> <!-- cuisine group -->
             <legend>Cuisine</legend> <!-- title of the group -->
-            <label><input type="checkbox" name="cuisine" value="chinese"> Chinese</label> <!-- checkbox -->
-            <label><input type="checkbox" name="cuisine" value="malaysian"> Malaysian</label> <!-- checkbox -->
-            <label><input type="checkbox" name="cuisine" value="indonesian"> Indonesian</label> <!-- checkbox -->
-            <label><input type="checkbox" name="cuisine" value="indian"> Indian</label> <!-- checkbox -->
-            <label><input type="checkbox" name="cuisine" value="western"> Western</label> <!-- checkbox -->
-            <label><input type="checkbox" name="cuisine" value="salads"> Salads &amp; bowls</label> <!-- checkbox -->
+            <div id="cuisine-filters"></div> <!-- empty box: browse.js puts one checkbox per cuisine here -->
           </fieldset> <!-- end of cuisine group -->
 
           <fieldset class="filter-group"> <!-- caterer group -->
             <legend>Caterer</legend> <!-- title of the group -->
-            <select name="caterer" aria-label="Caterer"> <!-- drop-down menu -->
-              <option>All caterers</option> <!-- default choice -->
-              <option>Lean Plate Catering</option> <!-- caterer 1 -->
-              <option>Daily Bowl Kitchen</option> <!-- caterer 2 -->
-              <option>Heritage Spice Kitchen</option> <!-- caterer 3 -->
-              <option>Fresh Tiers Catering</option> <!-- caterer 4 -->
-            </select> <!-- end of drop-down -->
+            <select id="caterer-select" name="caterer" aria-label="Caterer"></select> <!-- drop-down menu: browse.js adds the caterers -->
           </fieldset> <!-- end of caterer group -->
-
-          <button type="submit" class="btn btn-primary btn-block">Apply filters</button> <!-- button that sends the filters -->
         </form> <!-- end of filter form -->
       </aside> <!-- end of filter panel -->
 
       <section class="results"> <!-- right column: compare bar and the boxes -->
 
-        <div class="compare-bar"> <!-- dark bar that appears above the boxes -->
-          <p>&#9878; <strong>2 boxes selected</strong> <span>(you can compare up to 3)</span></p> <!-- message; &#9878; is a scales symbol -->
-          <a href="#" class="btn btn-primary btn-small">Compare now &rarr;</a> <!-- compare button (page not built yet) -->
+        <div class="compare-bar" id="compare-bar" hidden> <!-- dark bar above the boxes (shown when boxes are ticked) -->
+          <p>&#9878; <strong id="compare-count">0 boxes selected</strong> <span>(you can compare up to 3)</span></p> <!-- message; &#9878; is a scales symbol -->
+          <div class="compare-bar-buttons"> <!-- the two buttons on the right -->
+            <button type="button" class="link-button" id="compare-clear">Clear</button> <!-- empties the compare list -->
+            <a href="compare.html" class="btn btn-primary btn-small" id="compare-go">Compare now &rarr;</a> <!-- goes to the Compare page -->
+          </div> <!-- end of buttons -->
         </div> <!-- end of compare bar -->
 
-        <div class="box-grid"> <!-- grid that lays the cards out in 3 columns -->
+        <div class="box-grid" id="box-grid"></div> <!-- empty grid: browse.js puts the cards here -->
 
-          <article class="box-card"> <!-- card for Bento Box 1 -->
-            <div class="box-image"> <!-- frame for the picture, compare tick and calorie badge -->
-              <img src="images/bento-1.svg" alt="Grilled Fish and Brown Rice Box"> <!-- placeholder picture -->
-              <label class="compare-check"><input type="checkbox" checked> Compare</label> <!-- tick box to add to compare -->
-              <span class="kcal-badge">480 kcal</span> <!-- calorie badge -->
-            </div> <!-- end of picture frame -->
-            <div class="box-body"> <!-- text part of the card -->
-              <p class="box-caterer">Lean Plate Catering</p> <!-- caterer name -->
-              <h3 class="box-name"><a href="detail.html">Grilled Fish &amp; Brown Rice Box</a></h3> <!-- box name -->
-              <div class="box-tags"> <!-- row of dietary tags -->
-                <span class="tag tag-green">High-Protein</span> <!-- tag 1 -->
-                <span class="tag tag-green">Low-GI</span> <!-- tag 2 -->
-                <span class="tag tag-blue">Halal-certified</span> <!-- tag 3 -->
-              </div> <!-- end of tags -->
-              <p class="box-allergen">Contains: Fish</p> <!-- allergen line -->
-              <div class="box-footer"> <!-- bottom row: price and button -->
-                <div> <!-- wrapper for price and minimum order -->
-                  <span class="box-price">$13.50</span> <!-- price per box -->
-                  <span class="box-unit">/ box</span> <!-- small unit text -->
-                  <p class="box-moq">Min. order 20 boxes</p> <!-- minimum order quantity -->
-                </div> <!-- end of price wrapper -->
-                <a href="detail.html" class="btn btn-outline btn-small">View details</a> <!-- button to the Detail page -->
-              </div> <!-- end of footer row -->
-            </div> <!-- end of text part -->
-          </article> <!-- end of card 1 -->
+        <div class="no-results" id="no-results" hidden> <!-- friendly message when no box matches -->
+          <h2>No Bento Boxes match your filters</h2> <!-- message heading -->
+          <p>Try removing a filter or searching for something else.</p> <!-- suggestion -->
+          <button type="button" class="btn btn-outline" id="clear-filters-2">Clear all filters</button> <!-- clears every filter -->
+        </div> <!-- end of message -->
 
-          <article class="box-card"> <!-- card for Bento Box 2 -->
-            <div class="box-image"> <!-- frame for the picture, compare tick and calorie badge -->
-              <img src="images/bento-2.svg" alt="Chicken Rice Lunch Box (Lite)"> <!-- placeholder picture -->
-              <label class="compare-check"><input type="checkbox"> Compare</label> <!-- tick box to add to compare -->
-              <span class="kcal-badge">520 kcal</span> <!-- calorie badge -->
-            </div> <!-- end of picture frame -->
-            <div class="box-body"> <!-- text part of the card -->
-              <p class="box-caterer">Daily Bowl Kitchen</p> <!-- caterer name -->
-              <h3 class="box-name"><a href="detail.html">Chicken Rice Lunch Box (Lite)</a></h3> <!-- box name -->
-              <div class="box-tags"> <!-- row of dietary tags -->
-                <span class="tag tag-green">High-Protein</span> <!-- tag 1 -->
-                <span class="tag tag-blue">Halal-certified</span> <!-- tag 2 -->
-              </div> <!-- end of tags -->
-              <p class="box-allergen">Contains: Soy</p> <!-- allergen line -->
-              <div class="box-footer"> <!-- bottom row: price and button -->
-                <div> <!-- wrapper for price and minimum order -->
-                  <span class="box-price">$11.00</span> <!-- price per box -->
-                  <span class="box-unit">/ box</span> <!-- small unit text -->
-                  <p class="box-moq">Min. order 30 boxes</p> <!-- minimum order quantity -->
-                </div> <!-- end of price wrapper -->
-                <a href="detail.html" class="btn btn-outline btn-small">View details</a> <!-- button to the Detail page -->
-              </div> <!-- end of footer row -->
-            </div> <!-- end of text part -->
-          </article> <!-- end of card 2 -->
-
-          <article class="box-card"> <!-- card for Bento Box 3 -->
-            <div class="box-image"> <!-- frame for the picture, compare tick and calorie badge -->
-              <img src="images/bento-3.svg" alt="Vegetarian Briyani Box"> <!-- placeholder picture -->
-              <label class="compare-check"><input type="checkbox"> Compare</label> <!-- tick box to add to compare -->
-              <span class="kcal-badge">560 kcal</span> <!-- calorie badge -->
-            </div> <!-- end of picture frame -->
-            <div class="box-body"> <!-- text part of the card -->
-              <p class="box-caterer">Heritage Spice Kitchen</p> <!-- caterer name -->
-              <h3 class="box-name"><a href="detail.html">Vegetarian Briyani Box</a></h3> <!-- box name -->
-              <div class="box-tags"> <!-- row of dietary tags -->
-                <span class="tag tag-green">Vegetarian</span> <!-- tag 1 -->
-                <span class="tag tag-blue">Halal-certified</span> <!-- tag 2 -->
-              </div> <!-- end of tags -->
-              <p class="box-allergen">Contains: Dairy, Nuts</p> <!-- allergen line -->
-              <div class="box-footer"> <!-- bottom row: price and button -->
-                <div> <!-- wrapper for price and minimum order -->
-                  <span class="box-price">$12.00</span> <!-- price per box -->
-                  <span class="box-unit">/ box</span> <!-- small unit text -->
-                  <p class="box-moq">Min. order 20 boxes</p> <!-- minimum order quantity -->
-                </div> <!-- end of price wrapper -->
-                <a href="detail.html" class="btn btn-outline btn-small">View details</a> <!-- button to the Detail page -->
-              </div> <!-- end of footer row -->
-            </div> <!-- end of text part -->
-          </article> <!-- end of card 3 -->
-
-          <article class="box-card"> <!-- card for Bento Box 4 -->
-            <div class="box-image"> <!-- frame for the picture, compare tick and calorie badge -->
-              <img src="images/bento-4.svg" alt="Steamed Chicken and Greens Bento"> <!-- placeholder picture -->
-              <label class="compare-check"><input type="checkbox" checked> Compare</label> <!-- tick box (ticked by default) -->
-              <span class="kcal-badge">420 kcal</span> <!-- calorie badge -->
-            </div> <!-- end of picture frame -->
-            <div class="box-body"> <!-- text part of the card -->
-              <p class="box-caterer">Lean Plate Catering</p> <!-- caterer name -->
-              <h3 class="box-name"><a href="detail.html">Steamed Chicken &amp; Greens Bento</a></h3> <!-- box name -->
-              <div class="box-tags"> <!-- row of dietary tags -->
-                <span class="tag tag-green">Low-carb</span> <!-- tag 1 -->
-                <span class="tag tag-green">High-Protein</span> <!-- tag 2 -->
-                <span class="tag tag-blue">Halal-certified</span> <!-- tag 3 -->
-              </div> <!-- end of tags -->
-              <p class="box-allergen">Contains: Soy</p> <!-- allergen line -->
-              <div class="box-footer"> <!-- bottom row: price and button -->
-                <div> <!-- wrapper for price and minimum order -->
-                  <span class="box-price">$13.00</span> <!-- price per box -->
-                  <span class="box-unit">/ box</span> <!-- small unit text -->
-                  <p class="box-moq">Min. order 20 boxes</p> <!-- minimum order quantity -->
-                </div> <!-- end of price wrapper -->
-                <a href="detail.html" class="btn btn-outline btn-small">View details</a> <!-- button to the Detail page -->
-              </div> <!-- end of footer row -->
-            </div> <!-- end of text part -->
-          </article> <!-- end of card 4 -->
-
-          <article class="box-card"> <!-- card for Bento Box 5 -->
-            <div class="box-image"> <!-- frame for the picture, compare tick and calorie badge -->
-              <img src="images/bento-5.svg" alt="Nasi Lemak (Light) Box"> <!-- placeholder picture -->
-              <label class="compare-check"><input type="checkbox"> Compare</label> <!-- tick box to add to compare -->
-              <span class="kcal-badge">610 kcal</span> <!-- calorie badge -->
-            </div> <!-- end of picture frame -->
-            <div class="box-body"> <!-- text part of the card -->
-              <p class="box-caterer">Daily Bowl Kitchen</p> <!-- caterer name -->
-              <h3 class="box-name"><a href="detail.html">Nasi Lemak (Light) Box</a></h3> <!-- box name -->
-              <div class="box-tags"> <!-- row of dietary tags -->
-                <span class="tag tag-blue">Halal-certified</span> <!-- tag 1 -->
-              </div> <!-- end of tags -->
-              <p class="box-allergen">Contains: Fish, Nuts, Eggs</p> <!-- allergen line -->
-              <div class="box-footer"> <!-- bottom row: price and button -->
-                <div> <!-- wrapper for price and minimum order -->
-                  <span class="box-price">$10.50</span> <!-- price per box -->
-                  <span class="box-unit">/ box</span> <!-- small unit text -->
-                  <p class="box-moq">Min. order 30 boxes</p> <!-- minimum order quantity -->
-                </div> <!-- end of price wrapper -->
-                <a href="detail.html" class="btn btn-outline btn-small">View details</a> <!-- button to the Detail page -->
-              </div> <!-- end of footer row -->
-            </div> <!-- end of text part -->
-          </article> <!-- end of card 5 -->
-
-          <article class="box-card"> <!-- card for Bento Box 6 -->
-            <div class="box-image"> <!-- frame for the picture, compare tick and calorie badge -->
-              <img src="images/bento-6.svg" alt="Sambal Tempeh and Brown Rice Box"> <!-- placeholder picture -->
-              <label class="compare-check"><input type="checkbox"> Compare</label> <!-- tick box to add to compare -->
-              <span class="kcal-badge">480 kcal</span> <!-- calorie badge -->
-            </div> <!-- end of picture frame -->
-            <div class="box-body"> <!-- text part of the card -->
-              <p class="box-caterer">Fresh Tiers Catering</p> <!-- caterer name -->
-              <h3 class="box-name"><a href="detail.html">Sambal Tempeh &amp; Brown Rice Box</a></h3> <!-- box name -->
-              <div class="box-tags"> <!-- row of dietary tags -->
-                <span class="tag tag-green">Vegan</span> <!-- tag 1 -->
-                <span class="tag tag-blue">Halal-certified</span> <!-- tag 2 -->
-              </div> <!-- end of tags -->
-              <p class="box-allergen">Contains: Soy</p> <!-- allergen line -->
-              <div class="box-footer"> <!-- bottom row: price and button -->
-                <div> <!-- wrapper for price and minimum order -->
-                  <span class="box-price">$11.50</span> <!-- price per box -->
-                  <span class="box-unit">/ box</span> <!-- small unit text -->
-                  <p class="box-moq">Min. order 20 boxes</p> <!-- minimum order quantity -->
-                </div> <!-- end of price wrapper -->
-                <a href="detail.html" class="btn btn-outline btn-small">View details</a> <!-- button to the Detail page -->
-              </div> <!-- end of footer row -->
-            </div> <!-- end of text part -->
-          </article> <!-- end of card 6 -->
-
-        </div> <!-- end of card grid -->
-
-        <nav class="pagination" aria-label="Pages of results"> <!-- page numbers at the bottom -->
-          <a href="#">&laquo;</a> <!-- previous page arrow -->
-          <a href="#" class="current">1</a> <!-- page 1 (current page) -->
-          <a href="#">2</a> <!-- page 2 -->
-          <a href="#">3</a> <!-- page 3 -->
-          <a href="#">&raquo;</a> <!-- next page arrow -->
-        </nav> <!-- end of page numbers -->
+        <p class="load-more-row"><button type="button" class="btn btn-outline" id="load-more">Show more Bento Boxes</button></p> <!-- shows 12 more boxes -->
 
       </section> <!-- end of results column -->
     </div> <!-- end of two-column layout -->
   </main> <!-- end of main content -->
 
-  <footer class="site-footer"> <!-- footer = the bottom bar of the website (same as the Home page) -->
+  <footer class="site-footer"> <!-- footer = the bottom bar of the website -->
     <div class="footer-grid container"> <!-- grid with four columns -->
       <div> <!-- column 1: brand -->
-        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" class="footer-logo"> <!-- same white logo on the dark footer -->
+        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" class="footer-logo"> <!-- white logo on the dark footer -->
         <p>Healthy bulk catering, with nothing hidden.</p> <!-- tagline -->
       </div> <!-- end of column 1 -->
       <div> <!-- column 2: explore links -->
         <h4>Explore</h4> <!-- column heading -->
         <ul> <!-- list of links -->
           <li><a href="browse.html">Browse Bento Boxes</a></li> <!-- link to Browse page -->
-          <li><a href="#">Compare</a></li> <!-- link (page not built yet) -->
+          <li><a href="compare.html">Compare</a></li> <!-- link to Compare page -->
           <li><a href="index.html#how-it-works">How It Works</a></li> <!-- link to the Home page section -->
         </ul> <!-- end of list -->
       </div> <!-- end of column 2 -->
       <div> <!-- column 3: caterer links -->
         <h4>Caterers</h4> <!-- column heading -->
         <ul> <!-- list of links -->
-          <li><a href="#">Join as a Caterer</a></li> <!-- link (page not built yet) -->
-          <li><a href="#">Caterer Login</a></li> <!-- link (page not built yet) -->
+          <li><a href="login.html">Join as a Caterer</a></li> <!-- link to the Register form -->
+          <li><a href="vendor-dashboard.html">Caterer Dashboard</a></li> <!-- link to the caterer dashboard -->
         </ul> <!-- end of list -->
       </div> <!-- end of column 3 -->
       <div> <!-- column 4: help links -->
@@ -332,5 +165,13 @@
     </div> <!-- end of footer grid -->
   </footer> <!-- end of footer -->
 
+  <script src="js/users.js"></script> <!-- loads the fake user list -->
+  <script src="js/boxes.js"></script> <!-- loads the 30 sample Bento Boxes and 6 caterers -->
+  <script src="js/store.js"></script> <!-- adds the changes caterers have saved on top of that data -->
+  <script src="js/cart.js"></script> <!-- loads the fake cart and checkout code -->
+  <script src="js/orders.js"></script> <!-- loads the fake orders code -->
+  <script src="js/helpers.js"></script> <!-- loads the shared helper functions -->
+  <script src="js/browse.js"></script> <!-- runs the Browse page filters -->
+  <script src="js/auth.js"></script> <!-- loads the fake login code (keep this one last) -->
 </body> <!-- end of body -->
 </html> <!-- end of the HTML page -->
