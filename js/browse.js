@@ -1,23 +1,81 @@
-// Relative path to the local JSON file (requires serving over HTTP, e.g., Live Server, not file://)
-const DATA_URL = "./data/products.json";
+import { fetchProducts } from "../api/productsApi.js";
 
-// Shared in-memory state so other functions can read/update data without re-fetching every time
-const state = {
-  products: [], // Array of product objects loaded from products.json
-  cartCount: 0, // Number of items currently in the cart
-  cartTotal: 0  // Running total cost of items in the cart
-};
+const COMPARE_KEY = "bp_compare_ids_v1";
+let allProducts = [];
 
-// Asynchronously fetches and parses the JSON product list
-async function fetchProducts() {
-  // Send an HTTP GET request to DATA_URL and wait for the server/file response
-  const res = await fetch(DATA_URL);
+function getCompareIds() {
+  try {
+    return JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
 
-  // fetch() only rejects on network failure, so check res.ok for HTTP errors like 404 or 500
-  if (!res.ok) {
-    throw new Error(`Failed to fetch ${DATA_URL} (${res.status})`);
+function toggleCompare(id) {
+  const ids = getCompareIds();
+  const strId = String(id);
+  const exists = ids.includes(strId);
+
+  if (exists) {
+    const updated = ids.filter((x) => x !== strId);
+    localStorage.setItem(COMPARE_KEY, JSON.stringify(updated));
+    return updated;
   }
 
-  // Parse the JSON response body into a JavaScript array/object and return it
-  return res.json();
+  if (ids.length >= 3) {
+    alert("You can compare up to 3 items at a time.");
+    return ids;
+  }
+
+  const updated = [...ids, strId];
+  localStorage.setItem(COMPARE_KEY, JSON.stringify(updated));
+  return updated;
 }
+
+function renderProducts(list) {
+  const grid = document.getElementById("box-grid");
+  if (!grid) return;
+
+  const compareIds = getCompareIds();
+  grid.innerHTML = list
+    .map(
+      (p) => `
+      <article class="card">
+        <img src="${p.images?.[0] || "./images/placeholder.jpg"}" alt="${p.product_name}" />
+        <h3>${p.product_name}</h3>
+        <p>$${Number(p.price).toFixed(2)} · MOQ ${p.min_order_qty} · ${p.calories} kcal</p>
+        <a href="./detail.html?id=${p.id}">Details</a>
+        <button type="button" data-compare-id="${p.id}">
+          ${compareIds.includes(String(p.id)) ? "Remove Compare" : "Compare"}
+        </button>
+      </article>
+    `
+    )
+    .join("");
+}
+
+async function init() {
+  try {
+    allProducts = await fetchProducts();
+    renderProducts(allProducts);
+
+    document.getElementById("search-input")?.addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = allProducts.filter((p) =>
+        p.product_name.toLowerCase().includes(q)
+      );
+      renderProducts(filtered);
+    });
+
+    document.getElementById("box-grid")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-compare-id]");
+      if (!btn) return;
+      toggleCompare(btn.dataset.compareId);
+      renderProducts(allProducts);
+    });
+  } catch (err) {
+    console.error("Failed to load browse catalog:", err);
+  }
+}
+
+init();
