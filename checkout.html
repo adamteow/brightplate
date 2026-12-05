@@ -1,0 +1,216 @@
+<!DOCTYPE html> <!-- tells the browser this file is an HTML5 page -->
+<html lang="en"> <!-- root element of the page; lang="en" says the page is in English -->
+<head> <!-- head holds information ABOUT the page (not shown on the page) -->
+  <meta charset="UTF-8"> <!-- lets the page show all characters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page fit phone screens -->
+  <title>Cart and Checkout | BrightPlate</title> <!-- text shown on the browser tab -->
+  <link rel="icon" href="images/favicon/favicon.ico" sizes="any"> <!-- main icon shown on the browser tab -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png"> <!-- 32px icon for sharper tabs -->
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png"> <!-- 16px icon for small tabs -->
+  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png"> <!-- icon used when saved to an iPhone or iPad home screen -->
+  <link rel="manifest" href="images/favicon/site.webmanifest"> <!-- app name and icons for Android phones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- speeds up loading of the Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet"> <!-- loads the Poppins and Inter fonts (needs internet) -->
+  <link rel="stylesheet" href="css/style.css"> <!-- connects our CSS file to this page -->
+</head> <!-- end of head -->
+<body data-access="customer"> <!-- body holds everything shown on the page; data-access tells auth.js who may open it (public, customer or caterer) -->
+  <header class="site-header"> <!-- header = the top bar (customer version: shows My Account and Cart) -->
+    <nav class="navbar container"> <!-- nav = the navigation menu -->
+      <a href="index.html" class="logo"> <!-- clicking the logo goes back to the Home page -->
+        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" height="40"> <!-- final white logo (icon + name) for the dark header -->
+      </a> <!-- end of logo link -->
+      <ul class="nav-links"> <!-- unordered list holding the menu links -->
+        <li><a href="index.html">Home</a></li> <!-- link to the Home page -->
+        <li><a href="browse.html">Browse Bento Boxes</a></li> <!-- link to the Browse page -->
+        <li><a href="index.html#how-it-works">How It Works</a></li> <!-- jumps to the How It Works section on the Home page -->
+        <li><a href="compare.html">Compare</a></li> <!-- link to the Compare page -->
+      </ul> <!-- end of menu list -->
+      <div class="nav-buttons"> <!-- group for the account and cart buttons -->
+        <a href="account.html" class="btn btn-text">My Account</a> <!-- link to the My Account page -->
+        <a href="checkout.html" class="btn btn-primary btn-small">Cart (2)</a> <!-- link to the Cart and Checkout page -->
+      </div> <!-- end of button group -->
+    </nav> <!-- end of navigation -->
+  </header> <!-- end of header -->
+
+  <main class="container"> <!-- main content; container keeps it centred -->
+
+    <section class="confirmation" id="confirmation" hidden> <!-- confirmation panel: hidden until the order is placed (script.js shows it) -->
+      <div class="confirmation-icon">&#10003;</div> <!-- green circle with a tick -->
+      <div class="grow"> <!-- text part (takes the leftover width) -->
+        <h2>Thank you! Your order has been placed.</h2> <!-- confirmation heading -->
+        <p>Order number <strong id="conf-order-no"></strong> &middot; Total <strong id="conf-total"></strong> &middot; Demo payment (nothing was charged)</p> <!-- filled in by cart.js -->
+        <p class="note">A receipt was sent to <span id="conf-email"></span>. The caterer will confirm within 1 working day.</p> <!-- what happens next -->
+      </div> <!-- end of text part -->
+      <div class="confirmation-buttons"> <!-- two buttons -->
+        <a href="account.html" class="btn btn-primary">View in My Account</a> <!-- goes to the orders list -->
+        <a href="browse.html" class="btn btn-outline">Browse more Bento Boxes</a> <!-- goes back to Browse -->
+      </div> <!-- end of buttons -->
+    </section> <!-- end of confirmation panel -->
+
+    <div id="checkout-content"> <!-- everything inside here is hidden after the order is placed -->
+    <p class="breadcrumb"><a href="index.html">Home</a> / Cart &amp; Checkout</p> <!-- breadcrumb shows where the visitor is -->
+    <h1>Cart &amp; checkout</h1> <!-- page heading -->
+    <p class="section-sub checkout-sub">Review your boxes, add your delivery and payment details, then place your order.</p> <!-- small text under the heading -->
+
+    <form class="checkout-layout" id="checkout-form" action="#" method="post"> <!-- one form around everything; cart.js handles the submit -->
+      <div class="checkout-main"> <!-- left column: the four steps -->
+
+        <section class="card"> <!-- step 1: cart -->
+          <h2>1. Your cart</h2> <!-- step heading -->
+          <p class="note" id="cart-caterer"></p> <!-- caterer name, filled in by cart.js -->
+          <div id="cart-items"></div> <!-- empty box: cart.js puts the cart items here -->
+          <p class="cart-empty" id="cart-empty" hidden>Your cart is empty. <a href="browse.html">Browse Bento Boxes</a></p> <!-- shown only when the cart is empty -->
+          <p class="cart-continue"><a href="browse.html">&larr; Continue browsing</a></p> <!-- link back to Browse -->
+        </section> <!-- end of step 1 -->
+
+        <section class="card"> <!-- step 2: delivery details -->
+          <h2>2. Delivery details</h2> <!-- step heading -->
+          <div class="form-grid"> <!-- two fields per row -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="delivery-date">Delivery date</label> <!-- label linked to the input by id -->
+              <input type="date" id="delivery-date" name="delivery-date" required> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="delivery-time">Delivery time</label> <!-- label linked to the input by id -->
+              <input type="time" id="delivery-time" name="delivery-time" required> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="contact-name">Contact person</label> <!-- label linked to the input by id -->
+              <input type="text" id="contact-name" name="contact-name" placeholder="Daniel Lim" required> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="contact-phone">Phone number</label> <!-- label linked to the input by id -->
+              <input type="tel" id="contact-phone" name="contact-phone" placeholder="+65 9000 0000" required> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field full"> <!-- one form field that spans the full width -->
+              <label for="requests">Special requests (optional)</label> <!-- label linked to the box by id -->
+              <textarea id="requests" name="requests" placeholder="e.g. Please label the vegetarian boxes."></textarea> <!-- large text box for longer answers -->
+            </div> <!-- end of form field -->
+          </div> <!-- end of fields -->
+        </section> <!-- end of step 2 -->
+
+        <section class="card"> <!-- step 3: addresses -->
+          <h2>3. Addresses</h2> <!-- step heading -->
+          <div class="address-grid"> <!-- two columns: delivery and billing -->
+            <div> <!-- delivery address column -->
+              <h3>Delivery address</h3> <!-- column heading -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="del-address">Address line</label> <!-- label linked to the input by id -->
+                <input type="text" id="del-address" name="del-address" placeholder="Level 5, Example Tower, 1 Sample Street" required> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="del-unit">Unit / floor</label> <!-- label linked to the input by id -->
+                <input type="text" id="del-unit" name="del-unit" placeholder="#05-01"> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="del-postal">Postal code</label> <!-- label linked to the input by id -->
+                <input type="text" id="del-postal" name="del-postal" placeholder="000000" required> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+            </div> <!-- end of delivery column -->
+            <div> <!-- billing address column -->
+              <h3>Billing address</h3> <!-- column heading -->
+              <label class="remember"><input type="checkbox" id="same-address" name="same-address"> Same as delivery address</label> <!-- tick to copy the delivery address (cart.js) -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="bill-name">Name / company on invoice</label> <!-- label linked to the input by id -->
+                <input type="text" id="bill-name" name="bill-name" placeholder="Acme Office Co." required> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="bill-address">Address line</label> <!-- label linked to the input by id -->
+                <input type="text" id="bill-address" name="bill-address" placeholder="88 Finance Road" required> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="bill-unit">Unit / floor</label> <!-- label linked to the input by id -->
+                <input type="text" id="bill-unit" name="bill-unit" placeholder="#12-03"> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="bill-postal">Postal code</label> <!-- label linked to the input by id -->
+                <input type="text" id="bill-postal" name="bill-postal" placeholder="111111" required> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+            </div> <!-- end of billing column -->
+          </div> <!-- end of two columns -->
+        </section> <!-- end of step 3 -->
+
+        <section class="card"> <!-- step 4: payment -->
+          <h2>4. Payment method</h2> <!-- step heading -->
+          <p class="notice">DEMO ONLY: no real payment is taken. Please do not type real card details.</p> <!-- safety reminder for the demo -->
+          <label class="payment-option"><input type="radio" name="payment" value="Card (demo)" checked> Credit / debit card</label> <!-- payment choice 1 (selected) -->
+          <div class="form-grid"> <!-- card fields, two per row (the values are never saved) -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="card-number">Card number</label> <!-- label linked to the input by id -->
+              <input type="text" id="card-number" name="card-number" placeholder="Sample only"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="card-name">Name on card</label> <!-- label linked to the input by id -->
+              <input type="text" id="card-name" name="card-name" placeholder="Sample only"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="card-expiry">Expiry date</label> <!-- label linked to the input by id -->
+              <input type="text" id="card-expiry" name="card-expiry" placeholder="MM / YY"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="card-cvc">Security code</label> <!-- label linked to the input by id -->
+              <input type="text" id="card-cvc" name="card-cvc" placeholder="CVC"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+          </div> <!-- end of card fields -->
+          <label class="payment-option"><input type="radio" name="payment" value="PayNow (demo)"> PayNow (scan QR code)</label> <!-- payment choice 2 -->
+        </section> <!-- end of step 4 -->
+
+      </div> <!-- end of left column -->
+
+      <aside class="card summary-card"> <!-- right column: order summary -->
+        <h2>Order summary</h2> <!-- card heading -->
+        <p class="summary-row"><span id="sum-label">Subtotal</span> <span id="sum-subtotal">$0.00</span></p> <!-- items total (cart.js fills in) -->
+        <p class="summary-row"><span>Delivery fee</span> <span id="sum-delivery">$0.00</span></p> <!-- delivery fee -->
+        <p class="summary-row"><span>GST (9%)</span> <span id="sum-gst">$0.00</span></p> <!-- tax -->
+        <p class="summary-total"><span>Total</span> <span id="sum-total">$0.00</span></p> <!-- final amount -->
+        <label class="remember"><input type="checkbox" name="terms" required> I agree to the Terms of Sale and Refund Policy</label> <!-- agreement tick box (required) -->
+        <button type="submit" class="btn btn-primary btn-block" id="place-order">Place Order</button> <!-- the main button (cart.js adds the total) -->
+        <p class="form-message" id="checkout-message" hidden></p> <!-- error message shown by cart.js -->
+      </aside> <!-- end of order summary -->
+
+    </form> <!-- end of checkout form -->
+    </div> <!-- end of checkout content -->
+  </main> <!-- end of main content -->
+
+  <footer class="site-footer"> <!-- footer = the bottom bar of the website -->
+    <div class="footer-grid container"> <!-- grid with four columns -->
+      <div> <!-- column 1: brand -->
+        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" class="footer-logo"> <!-- white logo on the dark footer -->
+        <p>Healthy bulk catering, with nothing hidden.</p> <!-- tagline -->
+      </div> <!-- end of column 1 -->
+      <div> <!-- column 2: explore links -->
+        <h4>Explore</h4> <!-- column heading -->
+        <ul> <!-- list of links -->
+          <li><a href="browse.html">Browse Bento Boxes</a></li> <!-- link to Browse page -->
+          <li><a href="compare.html">Compare</a></li> <!-- link to Compare page -->
+          <li><a href="index.html#how-it-works">How It Works</a></li> <!-- link to the Home page section -->
+        </ul> <!-- end of list -->
+      </div> <!-- end of column 2 -->
+      <div> <!-- column 3: caterer links -->
+        <h4>Caterers</h4> <!-- column heading -->
+        <ul> <!-- list of links -->
+          <li><a href="login.html">Join as a Caterer</a></li> <!-- link to the Register form -->
+          <li><a href="vendor-dashboard.html">Caterer Dashboard</a></li> <!-- link to the caterer dashboard -->
+        </ul> <!-- end of list -->
+      </div> <!-- end of column 3 -->
+      <div> <!-- column 4: help links -->
+        <h4>Help</h4> <!-- column heading -->
+        <ul> <!-- list of links -->
+          <li><a href="#">About Us</a></li> <!-- link (page not built yet) -->
+          <li><a href="#">Contact</a></li> <!-- link (page not built yet) -->
+          <li><a href="#">Privacy &amp; Cookies</a></li> <!-- link (page not built yet) -->
+        </ul> <!-- end of list -->
+      </div> <!-- end of column 4 -->
+    </div> <!-- end of footer grid -->
+  </footer> <!-- end of footer -->
+
+  <script src="js/users.js"></script> <!-- loads the fake user list -->
+  <script src="js/boxes.js"></script> <!-- loads the 30 sample Bento Boxes and 6 caterers -->
+  <script src="js/store.js"></script> <!-- adds the changes caterers have saved on top of that data -->
+  <script src="js/cart.js"></script> <!-- loads the fake cart and checkout code -->
+  <script src="js/orders.js"></script> <!-- loads the fake orders code -->
+  <script src="js/helpers.js"></script> <!-- loads the shared helper functions -->
+  <script src="js/account.js"></script> <!-- saves the profile and shows saved boxes -->
+  <script src="js/auth.js"></script> <!-- loads the fake login code (keep this one last) -->
+</body> <!-- end of body -->
+</html> <!-- end of the HTML page -->

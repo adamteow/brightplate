@@ -1,0 +1,174 @@
+<!DOCTYPE html> <!-- tells the browser this file is an HTML5 page -->
+<html lang="en"> <!-- root element of the page; lang="en" says the page is in English -->
+<head> <!-- head holds information ABOUT the page (not shown on the page) -->
+  <meta charset="UTF-8"> <!-- lets the page show all characters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page fit phone screens -->
+  <title>Add or Edit Bento Box | BrightPlate</title> <!-- text shown on the browser tab -->
+  <link rel="icon" href="images/favicon/favicon.ico" sizes="any"> <!-- main icon shown on the browser tab -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png"> <!-- 32px icon for sharper tabs -->
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png"> <!-- 16px icon for small tabs -->
+  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png"> <!-- icon used when saved to an iPhone or iPad home screen -->
+  <link rel="manifest" href="images/favicon/site.webmanifest"> <!-- app name and icons for Android phones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- speeds up loading of the Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet"> <!-- loads the Poppins and Inter fonts (needs internet) -->
+  <link rel="stylesheet" href="css/style.css"> <!-- connects our CSS file to this page -->
+</head> <!-- end of head -->
+<body data-access="caterer"> <!-- body holds everything shown on the page; data-access tells auth.js who may open it (public, customer or caterer) -->
+  <header class="site-header"> <!-- header = the top bar (caterer version) -->
+    <nav class="navbar container"> <!-- nav = the navigation menu -->
+      <a href="index.html" class="logo"> <!-- clicking the logo goes back to the Home page -->
+        <img src="images/logo/BP-Full-White-web.png" alt="BrightPlate" height="40"> <!-- final white logo (icon + name) for the dark header -->
+      </a> <!-- end of logo link -->
+      <div class="nav-buttons"> <!-- group on the right of the header -->
+        <span class="vendor-user" id="vendor-name">Caterer</span> <!-- shows which caterer is logged in -->
+        <a href="login.html" class="btn btn-primary btn-small" data-logout>Log out</a> <!-- log out button (auth.js ends the session) -->
+      </div> <!-- end of button group -->
+    </nav> <!-- end of navigation -->
+  </header> <!-- end of header -->
+
+  <div class="vendor-layout container"> <!-- two columns: sidebar on the left, page content on the right -->
+    <aside class="sidebar"> <!-- aside = side content; the caterer menu -->
+      <nav> <!-- navigation inside the sidebar -->
+        <a href="vendor-dashboard.html">Dashboard</a> <!-- link to the caterer dashboard -->
+        <a href="vendor-boxes.html" class="active">My Bento Boxes</a> <!-- link to the list of Bento Boxes -->
+        <a href="vendor-orders.html">Orders</a> <!-- link to the orders page -->
+        <a href="vendor-profile.html">Business Profile</a> <!-- link to the business profile -->
+        <a href="index.html">&larr; Back to website</a> <!-- link back to the public Home page -->
+      </nav> <!-- end of sidebar navigation -->
+    </aside> <!-- end of sidebar -->
+    <main class="vendor-main"> <!-- main content of the caterer pages -->
+
+      <div class="page-title-row"> <!-- row with the title on the left and a button on the right -->
+        <div> <!-- wrapper for the title and the small text -->
+          <h1 id="form-title">Add Bento Box</h1> <!-- page heading -->
+          <p class="section-sub">Complete nutrition, allergen and dietary info helps customers order with confidence.</p> <!-- small text under the heading -->
+        </div> <!-- end of title wrapper -->
+      </div> <!-- end of title row -->
+      <form action="#" method="post" class="stacked-cards" id="box-form" novalidate> <!-- one form holding all the cards (JavaScript checks it) -->
+        <section class="card"> <!-- card 1: box details -->
+          <h2>Box details</h2> <!-- card heading -->
+          <div class="form-grid"> <!-- two fields per row -->
+            <div class="form-field full"> <!-- one form field (label + input) -->
+              <label for="box-name">Bento Box name</label> <!-- label linked to the input by id -->
+              <input type="text" id="box-name" name="box-name" placeholder="e.g. Teriyaki Chicken Bento"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field full"> <!-- one form field that spans the full width -->
+              <label for="box-desc">Description</label> <!-- label linked to the box by id -->
+              <textarea id="box-desc" name="box-desc" placeholder="Describe what is in the box and how it is packed"></textarea> <!-- large text box for longer answers -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="box-price">Price per box ($)</label> <!-- label linked to the input by id -->
+              <input type="number" id="box-price" name="box-price" placeholder="e.g. 13.50"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="box-moq">Minimum order (boxes)</label> <!-- label linked to the input by id -->
+              <input type="number" id="box-moq" name="box-moq" placeholder="e.g. 20"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + drop-down) -->
+              <label for="box-cuisine">Cuisine</label> <!-- label linked to the menu by id -->
+              <select id="box-cuisine" name="box-cuisine"> <!-- drop-down menu -->
+                <option>Chinese</option> <!-- choice: Chinese -->
+                <option>Indian</option> <!-- choice: Indian -->
+                <option>Indonesian</option> <!-- choice: Indonesian -->
+                <option>Japanese</option> <!-- choice: Japanese -->
+                <option>Korean</option> <!-- choice: Korean -->
+                <option>Malaysian</option> <!-- choice: Malaysian -->
+                <option>Peranakan</option> <!-- choice: Peranakan -->
+                <option>Salads &amp; bowls</option> <!-- choice: Salads &amp; bowls -->
+                <option>Western</option> <!-- choice: Western -->
+              </select> <!-- end of drop-down -->
+            </div> <!-- end of form field -->
+          </div> <!-- end of fields -->
+        </section> <!-- end of card 1 -->
+        <section class="card"> <!-- card 2: dietary information -->
+          <h2>Dietary information</h2> <!-- card heading -->
+          <p class="note">Tick every tag that applies to this box. The Halal-certified tag comes from your Business Profile.</p> <!-- small instruction -->
+          <div class="check-list"> <!-- grid of checkboxes -->
+            <label><input type="checkbox" name="diet" value="Vegetarian"> Vegetarian</label> <!-- checkbox: Vegetarian -->
+            <label><input type="checkbox" name="diet" value="Vegan"> Vegan</label> <!-- checkbox: Vegan -->
+            <label><input type="checkbox" name="diet" value="Low-Carb"> Low-Carb</label> <!-- checkbox: Low-Carb -->
+            <label><input type="checkbox" name="diet" value="Low-GI"> Low-GI</label> <!-- checkbox: Low-GI -->
+            <label><input type="checkbox" name="diet" value="High-Protein"> High-Protein</label> <!-- checkbox: High-Protein -->
+          </div> <!-- end of checkbox grid -->
+        </section> <!-- end of card 2 -->
+        <section class="card"> <!-- card 3: nutrition -->
+          <h2>Nutrition per box</h2> <!-- card heading -->
+          <div class="form-grid"> <!-- two fields per row -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="n-kcal">Calories (kcal)</label> <!-- label linked to the input by id -->
+              <input type="number" id="n-kcal" name="n-kcal" placeholder="e.g. 480"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="n-protein">Protein (g)</label> <!-- label linked to the input by id -->
+              <input type="number" id="n-protein" name="n-protein" placeholder="e.g. 34"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="n-carbs">Carbohydrates (g)</label> <!-- label linked to the input by id -->
+              <input type="number" id="n-carbs" name="n-carbs" placeholder="e.g. 52"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="n-fat">Fat (g)</label> <!-- label linked to the input by id -->
+              <input type="number" id="n-fat" name="n-fat" placeholder="e.g. 14"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="n-fibre">Fibre (g)</label> <!-- label linked to the input by id -->
+              <input type="number" id="n-fibre" name="n-fibre" placeholder="e.g. 6"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+            <div class="form-field"> <!-- one form field (label + input) -->
+              <label for="n-sodium">Sodium (mg)</label> <!-- label linked to the input by id -->
+              <input type="number" id="n-sodium" name="n-sodium" placeholder="e.g. 680"> <!-- the box the visitor types in -->
+            </div> <!-- end of form field -->
+          </div> <!-- end of fields -->
+        </section> <!-- end of card 3 -->
+        <section class="card"> <!-- card 4: ingredients and allergens -->
+          <h2>Ingredients &amp; allergens</h2> <!-- card heading -->
+          <div class="form-grid"> <!-- one full-width field -->
+            <div class="form-field full"> <!-- one form field that spans the full width -->
+              <label for="box-ingredients">Ingredients (separate with commas)</label> <!-- label linked to the box by id -->
+              <textarea id="box-ingredients" name="box-ingredients" placeholder="e.g. Chicken thigh, steamed rice, broccoli, teriyaki sauce"></textarea> <!-- large text box for longer answers -->
+            </div> <!-- end of form field -->
+          </div> <!-- end of field -->
+          <p class="form-label">This box contains (tick all that apply)</p> <!-- small heading -->
+          <div class="check-list"> <!-- grid of checkboxes -->
+            <label><input type="checkbox" name="allergen" value="Nuts"> Nuts</label> <!-- checkbox: Nuts -->
+            <label><input type="checkbox" name="allergen" value="Shellfish"> Shellfish</label> <!-- checkbox: Shellfish -->
+            <label><input type="checkbox" name="allergen" value="Fish"> Fish</label> <!-- checkbox: Fish -->
+            <label><input type="checkbox" name="allergen" value="Dairy"> Dairy</label> <!-- checkbox: Dairy -->
+            <label><input type="checkbox" name="allergen" value="Eggs"> Eggs</label> <!-- checkbox: Eggs -->
+            <label><input type="checkbox" name="allergen" value="Soy"> Soy</label> <!-- checkbox: Soy -->
+            <label><input type="checkbox" name="allergen" value="Gluten"> Gluten</label> <!-- checkbox: Gluten -->
+            <label><input type="checkbox" name="allergen" value="Sesame"> Sesame</label> <!-- checkbox: Sesame -->
+          </div> <!-- end of checkbox grid -->
+        </section> <!-- end of card 4 -->
+        <section class="card"> <!-- card 5: photo -->
+          <h2>Photo</h2> <!-- card heading -->
+          <div class="upload-box"> <!-- dashed box showing the current picture -->
+            <img src="images/boxes/placeholder.jpg" alt="Current picture" id="photo-preview"> <!-- current picture (vendor-box-form.js fills it in) -->
+            <div class="grow"> <!-- upload control -->
+              <div class="form-field"> <!-- one form field (label + input) -->
+                <label for="box-photo">Upload a new photo (JPG or PNG, max 2 MB)</label> <!-- label linked to the input by id -->
+                <input type="file" id="box-photo" name="box-photo"> <!-- the box the visitor types in -->
+              </div> <!-- end of form field -->
+            </div> <!-- end of upload control -->
+          </div> <!-- end of dashed box -->
+        </section> <!-- end of card 5 -->
+        <p class="form-message" id="form-message" hidden></p> <!-- error message shown by vendor-box-form.js -->
+        <div class="form-actions"> <!-- buttons -->
+          <a href="vendor-boxes.html" class="btn btn-outline">Cancel</a> <!-- goes back to the list -->
+          <button type="button" class="btn btn-outline" id="toggle-hidden" hidden>Hide this box</button> <!-- hide / show button (only when editing) -->
+          <button type="submit" class="btn btn-primary">Save Bento Box</button> <!-- save button -->
+        </div> <!-- end of buttons -->
+      </form> <!-- end of form -->
+    </main> <!-- end of main content -->
+  </div> <!-- end of two-column layout -->
+
+  <script src="js/users.js"></script> <!-- loads the fake user list -->
+  <script src="js/boxes.js"></script> <!-- loads the 30 sample Bento Boxes and 6 caterers -->
+  <script src="js/store.js"></script> <!-- adds the changes caterers have saved on top of that data -->
+  <script src="js/cart.js"></script> <!-- loads the fake cart and checkout code -->
+  <script src="js/orders.js"></script> <!-- loads the fake orders code -->
+  <script src="js/helpers.js"></script> <!-- loads the shared helper functions -->
+  <script src="js/vendor-box-form.js"></script> <!-- runs the Add / Edit Bento Box form -->
+  <script src="js/auth.js"></script> <!-- loads the fake login code (keep this one last) -->
+</body> <!-- end of body -->
+</html> <!-- end of the HTML page -->
