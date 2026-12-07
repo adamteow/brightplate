@@ -20,7 +20,9 @@
       "Island-wide"
     ],
     "rating": 4.8,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-10T09:00:00+08:00",
+    "updated_at": "2026-11-15T14:20:00+08:00"
   },
   {
     "id": 2,
@@ -43,7 +45,9 @@
       "Island-wide"
     ],
     "rating": 4.6,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-10T09:15:00+08:00",
+    "updated_at": "2026-11-12T09:45:00+08:00"
   },
   {
     "id": 3,
@@ -66,7 +70,9 @@
       "Island-wide"
     ],
     "rating": 4.7,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-10T09:30:00+08:00",
+    "updated_at": "2026-11-18T11:10:00+08:00"
   },
   {
     "id": 4,
@@ -91,7 +97,9 @@
       "West"
     ],
     "rating": 4.9,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-10T09:45:00+08:00",
+    "updated_at": "2026-11-20T16:30:00+08:00"
   },
   {
     "id": 5,
@@ -114,7 +122,9 @@
       "Island-wide"
     ],
     "rating": 4.6,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-10T10:00:00+08:00",
+    "updated_at": "2026-10-10T10:00:00+08:00"
   },
   {
     "id": 6,
@@ -139,9 +149,10 @@
       "West"
     ],
     "rating": 4.7,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-10T10:15:00+08:00",
+    "updated_at": "2026-10-10T10:15:00+08:00"
   },
-
   {
     "id": 7,
     "name": "Aisha Rahman",
@@ -161,7 +172,9 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-20T14:00:00+08:00",
+    "updated_at": "2026-11-06T12:00:00+08:00"
   },
   {
     "id": 8,
@@ -182,7 +195,9 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-21T16:10:00+08:00",
+    "updated_at": "2026-10-21T16:10:00+08:00"
   },
   {
     "id": 9,
@@ -203,9 +218,10 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-22T11:25:00+08:00",
+    "updated_at": "2026-10-22T11:25:00+08:00"
   },
-
   {
     "id": 10,
     "name": "Daniel Lim",
@@ -225,7 +241,9 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-25T08:30:00+08:00",
+    "updated_at": "2026-11-12T10:30:00+08:00"
   },
   {
     "id": 11,
@@ -246,7 +264,9 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-26T13:15:00+08:00",
+    "updated_at": "2026-11-23T14:05:00+08:00"
   },
   {
     "id": 12,
@@ -267,9 +287,10 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-27T15:00:00+08:00",
+    "updated_at": "2026-11-28T16:40:00+08:00"
   },
-
   {
     "id": 13,
     "name": "Samuel Tan",
@@ -289,7 +310,9 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-01T09:00:00+08:00",
+    "updated_at": "2026-10-01T09:00:00+08:00"
   },
   {
     "id": 14,
@@ -310,6 +333,8 @@
     "halal_certified": null,
     "service_areas": [],
     "rating": null,
-    "account_status": "active"
+    "account_status": "active",
+    "created_at": "2026-10-01T09:00:00+08:00",
+    "updated_at": "2026-10-01T09:00:00+08:00"
   }
 ]
