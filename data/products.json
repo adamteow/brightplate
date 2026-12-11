@@ -1,7 +1,7 @@
 [
   {
     "id": 101,
-    "user_id": 1,
+    "vendor_id": 1,
     "category": "bento",
     "product_name": "Grilled Fish & Brown Rice Box",
     "product_description": "Herb-seasoned grilled fish fillet served with steamed brown rice and seasonal greens.",
@@ -39,11 +39,13 @@
       "images/boxes/box-01-4.jpg"
     ],
     "rating": 4.8,
-    "review_count": 42
+    "review_count": 42,
+    "created_at": "2026-10-15T10:00:00+08:00",
+    "updated_at": "2026-11-15T14:20:00+08:00"
   },
   {
     "id": 102,
-    "user_id": 2,
+    "vendor_id": 2,
     "category": "bento",
     "product_name": "Chicken Rice Lunch Box (Lite)",
     "product_description": "Tender poached chicken breast with fragrant reduced-oil rice, cucumber, and light soy.",
@@ -80,11 +82,13 @@
       "images/boxes/box-02-4.jpg"
     ],
     "rating": 4.6,
-    "review_count": 35
+    "review_count": 35,
+    "created_at": "2026-10-15T10:15:00+08:00",
+    "updated_at": "2026-11-12T09:45:00+08:00"
   },
   {
     "id": 103,
-    "user_id": 3,
+    "vendor_id": 3,
     "category": "bento",
     "product_name": "Vegetarian Briyani Box",
     "product_description": "Aromatic basmati briyani cooked with mixed vegetables, cashews, and mild spices.",
@@ -122,11 +126,13 @@
       "images/boxes/box-03-4.jpg"
     ],
     "rating": 4.7,
-    "review_count": 28
+    "review_count": 28,
+    "created_at": "2026-10-15T10:30:00+08:00",
+    "updated_at": "2026-11-18T11:10:00+08:00"
   },
   {
     "id": 104,
-    "user_id": 1,
+    "vendor_id": 1,
     "category": "bento",
     "product_name": "Steamed Chicken & Greens Bento",
     "product_description": "Steamed chicken thigh with ginger-scallion dressing and blanched Asian greens.",
@@ -164,11 +170,13 @@
       "images/boxes/box-04-4.jpg"
     ],
     "rating": 4.7,
-    "review_count": 31
+    "review_count": 31,
+    "created_at": "2026-10-15T10:45:00+08:00",
+    "updated_at": "2026-11-15T14:20:00+08:00"
   },
   {
     "id": 105,
-    "user_id": 2,
+    "vendor_id": 2,
     "category": "bento",
     "product_name": "Nasi Lemak (Light) Box",
     "product_description": "Lighter coconut rice paired with grilled chicken wing, boiled egg, ikan bilis, and sambal.",
@@ -207,11 +215,13 @@
       "images/boxes/box-05-4.jpg"
     ],
     "rating": 4.5,
-    "review_count": 48
+    "review_count": 48,
+    "created_at": "2026-10-15T11:00:00+08:00",
+    "updated_at": "2026-11-12T09:45:00+08:00"
   },
   {
     "id": 106,
-    "user_id": 4,
+    "vendor_id": 4,
     "category": "bento",
     "product_name": "Sambal Tempeh & Brown Rice Box",
     "product_description": "Crispy baked tempeh tossed in house sambal with steamed brown rice and stir-fried long beans.",
@@ -248,11 +258,13 @@
       "images/boxes/box-06-4.jpg"
     ],
     "rating": 4.6,
-    "review_count": 19
+    "review_count": 19,
+    "created_at": "2026-10-15T11:15:00+08:00",
+    "updated_at": "2026-11-20T16:30:00+08:00"
   },
   {
     "id": 107,
-    "user_id": 4,
+    "vendor_id": 4,
     "category": "bento",
     "product_name": "Quinoa & Roasted Veg Salad Box",
     "product_description": "Tri-color quinoa with roasted zucchini, bell peppers, chickpeas, and lemon-herb dressing.",
@@ -288,11 +300,13 @@
       "images/boxes/box-07-4.jpg"
     ],
     "rating": 4.8,
-    "review_count": 24
+    "review_count": 24,
+    "created_at": "2026-10-15T11:30:00+08:00",
+    "updated_at": "2026-11-20T16:30:00+08:00"
   },
   {
     "id": 108,
-    "user_id": 1,
+    "vendor_id": 1,
     "category": "bento",
     "product_name": "Lean Chicken & Quinoa Box",
     "product_description": "Grilled lean chicken breast over fluffy quinoa with roasted broccoli and cherry tomatoes.",
@@ -328,11 +342,13 @@
       "images/boxes/box-08-4.jpg"
     ],
     "rating": 4.9,
-    "review_count": 53
+    "review_count": 53,
+    "created_at": "2026-10-15T11:45:00+08:00",
+    "updated_at": "2026-11-15T14:20:00+08:00"
   },
   {
     "id": 109,
-    "user_id": 3,
+    "vendor_id": 3,
     "category": "bento",
     "product_name": "Paneer Tikka & Jeera Rice Box",
     "product_description": "Char-grilled marinated paneer cubes served with cumin-infused jeera rice and mint chutney.",
@@ -369,11 +385,13 @@
       "images/boxes/box-09-4.jpg"
     ],
     "rating": 4.7,
-    "review_count": 22
+    "review_count": 22,
+    "created_at": "2026-10-15T12:00:00+08:00",
+    "updated_at": "2026-11-18T11:10:00+08:00"
   },
   {
     "id": 110,
-    "user_id": 2,
+    "vendor_id": 2,
     "category": "bento",
     "product_name": "Ayam Penyet & Steamed Rice Box",
     "product_description": "Smashed spiced fried chicken with steamed white rice, tofu, tempeh, and fresh sambal.",
@@ -410,11 +428,13 @@
       "images/boxes/box-10-4.jpg"
     ],
     "rating": 4.6,
-    "review_count": 39
+    "review_count": 39,
+    "created_at": "2026-10-15T12:15:00+08:00",
+    "updated_at": "2026-11-12T09:45:00+08:00"
   },
   {
     "id": 111,
-    "user_id": 4,
+    "vendor_id": 4,
     "category": "bento",
     "product_name": "Herb Chicken & Sweet Potato Bowl",
     "product_description": "Rosemary-roasted chicken breast with baked sweet potato cubes, baby spinach, and vinaigrette.",
@@ -450,11 +470,13 @@
       "images/boxes/box-11-4.jpg"
     ],
     "rating": 4.8,
-    "review_count": 27
+    "review_count": 27,
+    "created_at": "2026-10-15T12:30:00+08:00",
+    "updated_at": "2026-11-20T16:30:00+08:00"
   },
   {
     "id": 112,
-    "user_id": 3,
+    "vendor_id": 3,
     "category": "bento",
     "product_name": "Beef Rendang & Brown Rice Box",
     "product_description": "Slow-braised beef rendang in aromatic coconut gravy served with steamed brown rice and achar.",
@@ -493,6 +515,8 @@
       "images/boxes/box-12-4.jpg"
     ],
     "rating": 4.9,
-    "review_count": 46
+    "review_count": 46,
+    "created_at": "2026-10-15T12:45:00+08:00",
+    "updated_at": "2026-11-18T11:10:00+08:00"
   }
 ]

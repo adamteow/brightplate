@@ -3,7 +3,7 @@
     "id": 1,
     "order_number": "BP-2026-0098",
     "placed_at": "2026-10-28T09:15:00+08:00",
-    "user_id": 7,
+    "customer_id": 7,
     "delivery_status": "DELIVERED",
     "delivery_date": "2026-11-06",
     "delivery_time": "12:00",
@@ -14,13 +14,15 @@
     "billing_address": "45 Tampines Street 81, #09-12, Singapore 520845",
     "notes": "Lobby drop-off preferred.",
     "payment_method": "PAYNOW",
-    "payment_status": "PAID"
+    "payment_status": "PAID",
+    "created_at": "2026-10-28T09:15:00+08:00",
+    "updated_at": "2026-11-06T12:00:00+08:00"
   },
   {
     "id": 2,
     "order_number": "BP-2026-0112",
     "placed_at": "2026-11-12T10:30:00+08:00",
-    "user_id": 10,
+    "customer_id": 10,
     "delivery_status": "CONFIRMED",
     "delivery_date": "2026-11-26",
     "delivery_time": "12:15",
@@ -31,13 +33,15 @@
     "billing_address": "1 Raffles Place, #24-01 One Raffles Place, Singapore 048616",
     "notes": "Include serving tongs and label dietary tags clearly.",
     "payment_method": "CORPORATE_INVOICE",
-    "payment_status": "PENDING"
+    "payment_status": "PENDING",
+    "created_at": "2026-11-12T10:30:00+08:00",
+    "updated_at": "2026-11-12T11:00:00+08:00"
   },
   {
     "id": 3,
     "order_number": "BP-2026-0124",
     "placed_at": "2026-11-23T14:05:00+08:00",
-    "user_id": 11,
+    "customer_id": 11,
     "delivery_status": "NEW",
     "delivery_date": "2026-12-04",
     "delivery_time": "12:00",
@@ -48,13 +52,15 @@
     "billing_address": "10 Sinaran Drive, #08-12 Novena Medical Center, Singapore 307506",
     "notes": "Call clinic front desk upon arrival at Level 8.",
     "payment_method": "CORPORATE_INVOICE",
-    "payment_status": "PENDING"
+    "payment_status": "PENDING",
+    "created_at": "2026-11-23T14:05:00+08:00",
+    "updated_at": "2026-11-23T14:05:00+08:00"
   },
   {
     "id": 4,
     "order_number": "BP-2026-0131",
     "placed_at": "2026-11-28T16:40:00+08:00",
-    "user_id": 12,
+    "customer_id": 12,
     "delivery_status": "PREPARING",
     "delivery_date": "2026-12-08",
     "delivery_time": "11:30",
@@ -65,6 +71,8 @@
     "billing_address": "1 Marina Boulevard, #14-02 One Marina Boulevard, Singapore 018989",
     "notes": "Townhall catering setup; no nuts in any item.",
     "payment_method": "CARD",
-    "payment_status": "PAID"
+    "payment_status": "PAID",
+    "created_at": "2026-11-28T16:40:00+08:00",
+    "updated_at": "2026-12-07T08:00:00+08:00"
   }
 ]
