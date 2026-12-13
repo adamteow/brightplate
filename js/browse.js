@@ -1,81 +1,55 @@
-import { fetchProducts } from "../api/productsApi.js";
+const API_BASE = "http://localhost:3001";
 
-const COMPARE_KEY = "bp_compare_ids_v1";
-let allProducts = [];
+export async function fetchResource(path) {
+  const res = await fetch(`${API_BASE}${path}`);
+  if (!res.ok) {
+    throw new Error(`Request failed for ${path} (${res.status} ${res.statusText})`);
+  }
+  return res.json();
+}
 
-function getCompareIds() {
+function matchesDietaryFilter(dietaryValue, targetDietary) {
+  if (!targetDietary) return true;
+
+  const target = String(targetDietary).trim().toLowerCase();
+
+  if (Array.isArray(dietaryValue)) {
+    return dietaryValue.some((tag) => String(tag).trim().toLowerCase() === target);
+  }
+
+  if (typeof dietaryValue === "string") {
+    return dietaryValue
+      .split(",")
+      .map((tag) => tag.trim().toLowerCase())
+      .includes(target);
+  }
+
+  return false;
+}
+
+export function filterProducts(products, { dietary = "" } = {}) {
+  if (!Array.isArray(products)) return [];
+
+  return products.filter((product) => {
+    if (product.availability === false) return false;
+    return matchesDietaryFilter(product.dietary, dietary);
+  });
+}
+
+async function runFilterExample() {
   try {
-    return JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
+    const products = await fetchResource("/api/products");
+    const filtered = filterProducts(products, { dietary: "vegetarian" });
 
-function toggleCompare(id) {
-  const ids = getCompareIds();
-  const strId = String(id);
-  const exists = ids.includes(strId);
+    console.log("Total products from API:", products.length);
+    console.log("Filtered count (dietary = vegetarian):", filtered.length);
+    console.log("Filtered products:", filtered);
 
-  if (exists) {
-    const updated = ids.filter((x) => x !== strId);
-    localStorage.setItem(COMPARE_KEY, JSON.stringify(updated));
-    return updated;
-  }
-
-  if (ids.length >= 3) {
-    alert("You can compare up to 3 items at a time.");
-    return ids;
-  }
-
-  const updated = [...ids, strId];
-  localStorage.setItem(COMPARE_KEY, JSON.stringify(updated));
-  return updated;
-}
-
-function renderProducts(list) {
-  const grid = document.getElementById("box-grid");
-  if (!grid) return;
-
-  const compareIds = getCompareIds();
-  grid.innerHTML = list
-    .map(
-      (p) => `
-      <article class="card">
-        <img src="${p.images?.[0] || "./images/placeholder.jpg"}" alt="${p.product_name}" />
-        <h3>${p.product_name}</h3>
-        <p>$${Number(p.price).toFixed(2)} · MOQ ${p.min_order_qty} · ${p.calories} kcal</p>
-        <a href="./detail.html?id=${p.id}">Details</a>
-        <button type="button" data-compare-id="${p.id}">
-          ${compareIds.includes(String(p.id)) ? "Remove Compare" : "Compare"}
-        </button>
-      </article>
-    `
-    )
-    .join("");
-}
-
-async function init() {
-  try {
-    allProducts = await fetchProducts();
-    renderProducts(allProducts);
-
-    document.getElementById("search-input")?.addEventListener("input", (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      const filtered = allProducts.filter((p) =>
-        p.product_name.toLowerCase().includes(q)
-      );
-      renderProducts(filtered);
-    });
-
-    document.getElementById("box-grid")?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-compare-id]");
-      if (!btn) return;
-      toggleCompare(btn.dataset.compareId);
-      renderProducts(allProducts);
-    });
+    return filtered;
   } catch (err) {
-    console.error("Failed to load browse catalog:", err);
+    console.error("Failed to load or filter products:", err);
+    throw err;
   }
 }
 
-init();
+runFilterExample();
