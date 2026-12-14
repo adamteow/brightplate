@@ -51,11 +51,11 @@
           <p class="form-message" id="login-message" hidden></p> <!-- error message shown by auth.js -->
           <p class="note auth-link"><a href="#">Forgot password?</a></p> <!-- link (page not built yet) -->
         </form> <!-- end of login form -->
-        <div class="notice"> <!-- yellow box with the demo accounts (remove later) -->
+        <div class="notice"> <!-- yellow box with the test accounts (remove later) -->
           <strong>Note for testing</strong> (password for both: demo123)<br> <!-- heading -->
-          Customer: daniel@example.com<br> <!-- demo customer -->
-          Caterer: rachel@leanplate.example<br> <!-- demo caterer -->
-          <a href="#" id="reset-demo">Reset demo data</a> <!-- clears saved carts, orders and new accounts -->
+          Customer: daniel@acmeoffice.example<br> <!-- test customer -->
+          Vendor: rachel@leanplate.example<br> <!-- test vendor -->
+          <a href="#" id="reset-demo">Clear saved login</a> <!-- forgets the saved login -->
         </div> <!-- end of demo box -->
       </section> <!-- end of Log in card -->
       <section class="card auth-card" id="register"> <!-- Register card -->
@@ -128,12 +128,6 @@
     </div> <!-- end of footer grid -->
   </footer> <!-- end of footer -->
 
-  <script src="js/users.js"></script> <!-- loads the fake user list -->
-  <script src="js/boxes.js"></script> <!-- loads the 30 sample Bento Boxes and 6 caterers -->
-  <script src="js/store.js"></script> <!-- adds the changes caterers have saved on top of that data -->
-  <script src="js/cart.js"></script> <!-- loads the fake cart and checkout code -->
-  <script src="js/orders.js"></script> <!-- loads the fake orders code -->
-  <script src="js/helpers.js"></script> <!-- loads the shared helper functions -->
-  <script src="js/auth.js"></script> <!-- loads the fake login code (keep this one last) -->
+  <script src="js/login.js"></script> <!-- runs the Log in form: asks Mockoon for the users and checks the email and password -->
 </body> <!-- end of body -->
 </html> <!-- end of the HTML page -->
