@@ -1,5 +1,7 @@
+// API Test Script for RESTful endpoints
 const API_BASE = "http://localhost:3001";
 
+// Configuration
 const ENDPOINTS = {
   users: `${API_BASE}/api/users`,
   products: `${API_BASE}/api/products`,
@@ -7,6 +9,7 @@ const ENDPOINTS = {
   orderItems: `${API_BASE}/api/order_items`,
 };
 
+// Fetch helper function to handle  error responses
 async function fetchJson(url) {
   const res = await fetch(url);
   if (!res.ok) {
@@ -15,6 +18,7 @@ async function fetchJson(url) {
   return res.json();
 }
 
+// Load all data from multiple endpoints concurrently
 async function loadAllData() {
   try {
     const [users, products, orders, orderItems] = await Promise.all([
@@ -38,4 +42,5 @@ async function loadAllData() {
   }
 }
 
+// Execute the load function when script runs
 loadAllData();
