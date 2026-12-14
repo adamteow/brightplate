@@ -1,0 +1,199 @@
+{
+  "uuid": "f167d3dd-10c1-4ebb-94fe-998fa615e344",
+  "lastMigration": 33,
+  "name": "Api env",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "fecfa1ea-c02f-4ade-a831-4d7c86b9f4df",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/users",
+      "responses": [
+        {
+          "uuid": "1a80fb74-ebf0-4477-af20-dc2e1524a653",
+          "body": "=",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "C:\\Users\\adamt\\Desktop\\Generation SG\\Capstone Project\\brightplate\\mockoon\\data\\users.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "a36bc929-d9d4-43b8-97d4-43fda6f99bd1",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/products",
+      "responses": [
+        {
+          "uuid": "8b32629a-e639-4284-bdce-4f771cd52355",
+          "body": "=",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "C:\\Users\\adamt\\Desktop\\Generation SG\\Capstone Project\\brightplate\\mockoon\\data\\products.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "a2aa3b8d-d4b1-4ef5-9a8c-04784e859ead",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/orders",
+      "responses": [
+        {
+          "uuid": "ab8d01cd-8662-4cb8-9b71-b534d3a0e87a",
+          "body": "=",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "C:\\Users\\adamt\\Desktop\\Generation SG\\Capstone Project\\brightplate\\mockoon\\data\\orders.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "4d943a46-4493-41cd-8411-7758ea380f72",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/order_items",
+      "responses": [
+        {
+          "uuid": "874984ea-f975-450c-b100-2f358e71134b",
+          "body": "=",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "C:\\Users\\adamt\\Desktop\\Generation SG\\Capstone Project\\brightplate\\mockoon\\data\\order_items.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "fecfa1ea-c02f-4ade-a831-4d7c86b9f4df"
+    },
+    {
+      "type": "route",
+      "uuid": "a36bc929-d9d4-43b8-97d4-43fda6f99bd1"
+    },
+    {
+      "type": "route",
+      "uuid": "a2aa3b8d-d4b1-4ef5-9a8c-04784e859ead"
+    },
+    {
+      "type": "route",
+      "uuid": "4d943a46-4493-41cd-8411-7758ea380f72"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
